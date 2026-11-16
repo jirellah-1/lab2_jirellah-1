@@ -29,13 +29,20 @@ def load_csv_data():
             if not reader.fieldnames or not all(
                 column in reader.fieldnames for column in required_columns
             ):
-                print("Error: CSV must contain assignment, group, score, and weight columns.")
-                sys.exit(1)
+                raise ValueError(
+                    "CSV must contain assignment, group, score, and weight columns."
+                )
 
-            for row in reader:
+            for row_number, row in enumerate(reader, start=2):
 
-                # Skip completely empty rows
-                if not row or all(
+                # Reject rows containing more values than the header allows.
+                if row.get(None):
+                    raise ValueError(
+                        f"Row {row_number} contains unexpected extra columns."
+                    )
+
+                # Skip completely empty rows.
+                if all(
                     value is None or not value.strip()
                     for value in row.values()
                 ):
@@ -45,14 +52,26 @@ def load_csv_data():
                 group = (row.get("group") or "").strip()
 
                 if not assignment or not group:
-                    raise ValueError("An assignment name or category is missing.")
+                    raise ValueError(
+                        f"Assignment name or category is missing in row {row_number}."
+                    )
+
+                if not (row.get("score") or "").strip():
+                    raise ValueError(
+                        f"Score is missing in row {row_number}."
+                    )
+
+                if not (row.get("weight") or "").strip():
+                    raise ValueError(
+                        f"Weight is missing in row {row_number}."
+                    )
 
                 try:
                     score = float(row["score"])
                     weight = float(row["weight"])
                 except (ValueError, TypeError):
                     raise ValueError(
-                        f"Invalid score or weight for {assignment}."
+                        f"Invalid score or weight for {assignment} in row {row_number}."
                     )
 
                 assignments.append({

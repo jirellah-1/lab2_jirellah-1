@@ -14,6 +14,19 @@ The project also includes a Bash script that automatically archives the grades f
 - `organizer.log` – Records archiving operations.
 - `archive/` – Stores previously archived grades files.
 
+## CSV File Format
+
+The grades.csv file must contain these four columns:
+
+| Column | Description |
+|---|---|
+| assignment | Name of the assignment |
+| group | Formative or Summative |
+| score | Score between 0 and 100 |
+| weight | Assignment percentage weight |
+
+The total weight must equal 100%, with 60% Formative and 40% Summative.
+
 ## Features
 
 - Validates assignment scores between 0 and 100.
@@ -58,7 +71,7 @@ Run the following command when you want to archive the current grades file:
 
 ## GPA Formula
 
-GPA = (Total Grade / 100) × 5.0
+GPA = (Total Grade / 100) * 5.0
 
 ## Author
 
